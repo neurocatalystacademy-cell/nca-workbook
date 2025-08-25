@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NCA 30‑Day Homeschool Interactive Workbook</title>
+  <style>
+    :root{
+      --nca-blue:#0d3b66; /* primary */
+      --nca-gold:#f4d35e; /* accent */
+      --nca-cream:#faf7ef; /* background */
+      --ink:#15202b; /* text */
+      --muted:#6b7280;
+      --card:#ffffff;
+      --ring: rgba(13,59,102,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink); background:var(--nca-cream);
+    }
+    /* Layout */
+    header{
+      position:sticky; top:0; z-index:40;
+      display:flex; align-items:center; gap:.75rem;
+      padding: .75rem 1rem; background:var(--card); border-bottom:1px solid #e5e7eb;
+    }
+    header img.logo{height:40px; width:auto}
+    header .brand{display:flex; flex-direction:column; line-height:1.2}
+    header .brand b{color:var(--nca-blue); font-size:1.05rem}
+    header .brand span{font-size:.85rem; color:#475569}
+    #app{display:grid; grid-template-columns: 280px 1fr; min-height:calc(100vh - 64px)}
+    nav{
+      background:linear-gradient(180deg, #0d3b66 0%, #0f4783 100%);
+      color:white; padding:1rem; overflow:auto; border-right:3px solid var(--nca-gold);
+    }
+    nav h3{margin:.5rem 0 1rem 0; font-size:.95rem; color:#fff; opacity:.9}
+    .nav-section{margin-bottom:1rem}
+    .nav-section button{
+      width:100%; text-align:left; background:#ffffff10; color:#fff;
+      border:1px solid #ffffff22; border-radius:12px; padding:.6rem .75rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:space-between; font-size:.95rem;
+    }
+    .nav-list{margin:.5rem 0 0 0; padding:0; list-style:none; display:none}
+    .nav-list li{margin:.25rem 0}
+    .nav-list a{display:block; padding:.45rem .6rem; border-radius:10px; color:#e5efff; text-decoration:none; font-size:.92rem}
+    .nav-list a:hover{background:#ffffff18}
+
+    main{padding:1rem;}
+    .container{max-width: 980px; margin:0 auto}
+
+    .toolbar{
+      position:sticky; top:64px; z-index:35; display:flex; flex-wrap:wrap; gap:.5rem; padding:.75rem; background:var(--card);
+      border:1px solid #e5e7eb; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.04);
+    }
+    .btn{
+      appearance:none; border:1px solid #e5e7eb; background:#fff; color:#0f172a; padding:.55rem .85rem;
+      border-radius:12px; cursor:pointer; font-weight:600; font-size:.95rem;
+      box-shadow:0 1px 0 rgba(0,0,0,.02);
+    }
+    .btn:hover{border-color:#cbd5e1}
+    .btn.primary{background:var(--nca-blue); color:white; border-color:transparent}
+    .btn.gold{background:var(--nca-gold); color:#111827; border-color:transparent}
+    .btn.ghost{background:transparent}
+
+    .card{
+      background:var(--card); border:1px solid #e5e7eb; border-radius:16px; padding:1rem; margin:1rem 0;
+      box-shadow:0 10px 30px rgba(0,0,0,.04);
+    }
+    .title-page{
+      background:linear-gradient(135deg, #eef6ff 0%, #fff 40%), url('https://images.unsplash.com/photo-1551817958-20204d6ab4d3?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      border:3px solid var(--nca-gold);
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:1rem; align-items:center;
+    }
+    .title-page .hgroup{padding:1rem}
+    .tag{display:inline-block; padding:.25rem .5rem; border-radius:999px; background:var(--nca-gold); color:#1f2937; font-weight:700; font-size:.8rem}
+    h1{margin:.35rem 0 .5rem 0; font-size: clamp(1.8rem, 3vw, 2.6rem); color:var(--nca-blue)}
+    h2{margin:1.25rem 0 .5rem 0; color:var(--nca-blue)}
+    h3{margin:1rem 0 .25rem 0}
+
+    .grid{display:grid; gap:1rem}
+    .grid.two{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .grid.three{grid-template-columns: repeat(3, minmax(0,1fr))}
+    @media (max-width: 900px){
+      #app{grid-template-columns: 1fr}
+      nav{position:sticky; top:64px}
+      .title-page{grid-template-columns:1fr}
+      .grid.two, .grid.three{grid-template-columns:1fr}
+    }
+
+    /* Inputs */
+    label{font-weight:600; font-size:.92rem}
+    textarea, input[type="text"], input[type="time"], input[type="date"], select{
+      width:100%; padding:.65rem .75rem; border-radius:12px; border:1px solid #d1d5db; background:#fff;
+      outline:none; box-shadow:0 0 0 0 var(--ring); transition: box-shadow .15s ease, border-color .15s ease;
+      font: inherit; resize:vertical; min-height: 42px;
+    }
+    textarea:focus, input:focus, select:focus{border-color: var(--nca-blue); box-shadow:0 0 0 4px var(--ring)}
+    .hint{color:var(--muted); font-size:.9rem}
+
+    .checklist{display:grid; gap:.5rem; margin:.5rem 0}
+    .check{
+      display:flex; align-items:flex-start; gap:.6rem; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px; padding:.6rem .7rem
+    }
+    .check input{width:1.1rem; height:1.1rem; margin-top:.15rem}
+
+    .drawpad{
+      position:relative; border:2px dashed #cbd5e1; border-radius:16px; background:#fff; height:260px;
+      display:grid; place-items:center; overflow:hidden
+    }
+    .drawpad canvas{width:100%; height:100%}
+    .chip{display:inline-flex; align-items:center; gap:.4rem; border-radius:999px; padding:.25rem .6rem; background:#eff6ff; color:#0f3d78; font-size:.8rem}
+
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:#e5e7eb; border-radius:6px; padding:.05rem .35rem}
+
+    /* Print for PDF */
+    @media print{
+      header, nav, .toolbar{display:none !important}
+      main{padding:0}
+      .card{box-shadow:none; border:1px solid #e5e7eb; break-inside: avoid}
+      a[href]:after{content:""}
+      body{background:#fff}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Replace the logo src with your hosted logo URL -->
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Logo_N.svg" alt="NCA Logo" />
+    <div class="brand">
+      <b>NeuroCatalyst Academy</b>
+      <span>30‑Day Homeschool Kick‑Start Workbook</span>
+    </div>
+    <div style="margin-left:auto; display:flex; gap:.5rem">
+      <span class="chip">NCA Colors</span>
+      <span class="chip">Interactive + Printable</span>
+    </div>
+  </header>
+
+  <div id="app">
+    <nav id="nav"></nav>
+    <main>
+      <div class="container">
+        <div class="toolbar">
+          <button class="btn primary" onclick="saveProgress()">Save Progress</button>
+          <button class="btn" onclick="loadProgress()">Load Progress</button>
+          <button class="btn gold" onclick="window.print()">Export / Print PDF</button>
+          <button class="btn" onclick="exportJSON()">Download .json</button>
+          <label class="btn ghost" style="cursor:pointer">
+            Import .json<input id="importFile" type="file" accept="application/json" hidden onchange="importJSON(event)" />
+          </label>
+          <button class="btn" onclick="resetWorkbook()">Reset All</button>
+        </div>
+
+        <!-- Title Page -->
+        <section id="title" class="card title-page">
+          <div class="hgroup">
+            <span class="tag">Workbook</span>
+            <h1>30‑Day Homeschool Kick‑Start</h1>
+            <p class="hint">This interactive workbook is designed for Black & Brown neurodivergent learners and their families. Type directly into any field, check items off, and draw in the sketch boxes. Use <span class="kbd">Save Progress</span> to store your work in the browser, or <span class="kbd">Download .json</span> to keep a copy you can re‑upload later.</p>
+            <div class="grid two">
+              <div>
+                <label>Family Name</label>
+                <input data-bind="family.name" type="text" placeholder="e.g., The Bedford Family" />
+              </div>
+              <div>
+                <label>Start Date</label>
+                <input data-bind="family.startDate" type="date" />
+              </div>
+            </div>
+            <div style="margin-top:.75rem">
+              <label>Your Why</label>
+              <textarea data-bind="intro.why" rows="5" placeholder="Why we chose homeschooling…"></textarea>
+            </div>
+          </div>
+          <div>
+            <!-- Replace this image with a hosted photo you prefer -->
+            <div class="drawpad" data-drawpad>
+              <span class="hint">Title Photo Area — click <span class="kbd">Print</span> to include in PDF
+              <br/>(Admins can replace this with a background image via CSS)</span>
+              <canvas></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Week Sections (Sample content drawn from the guide) -->
+        <section id="week1" class="card">
+          <h2>Week 1 — Building the Foundation</h2>
+          <p class="hint">Focus on space, schedule, interests, a vision board, and a first family meeting.</p>
+
+          <div class="grid two">
+            <div>
+              <label>Day 1 — Our Why (journal)</label>
+              <textarea data-bind="w1.d1.journal" rows="6" placeholder="Why are we choosing homeschooling?"></textarea>
+              <div class="checklist">
+                <label class="check"><input data-bind="w1.d1.didWrite" type="checkbox"/> I wrote our family’s why</label>
+                <label class="check"><input data-bind="w1.d1.didPost" type="checkbox"/> I posted it somewhere visible</label>
+              </div>
+            </div>
+            <div>
+              <label>Day 2 — Plan Your Learning Space</label>
+              <textarea data-bind="w1.d2.spaceNotes" rows="6" placeholder="Where feels calm? What spot feels ‘yours’?"></textarea>
+              <div class="drawpad" data-drawpad>
+                <span class="hint">Sketch your learning space</span>
+                <canvas></canvas>
+              </div>
+              <div class="checklist">
+                <label class="check"><input data-bind="w1.d2.flatSurface" type="checkbox"/> Flat surface</label>
+                <label class="check"><input data-bind="w1.d2.supplyCaddy" type="checkbox"/> Supply caddy</label>
+                <label class="check"><input data-bind="w1.d2.bookBasket" type="checkbox"/> Book basket</label>
+                <label class="check"><input data-bind="w1.d2.comfort" type="checkbox"/> Comfort item</label>
+                <label class="check"><input data-bind="w1.d2.personal" type="checkbox"/> Personal touch</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 3 — Weekly Schedule (anchors)</label>
+              <textarea data-bind="w1.d3.schedule" rows="8" placeholder="Block out breakfast/lunch/bedtime; add 2–3 subjects; note movement breaks."></textarea>
+              <p class="hint">Tip: 20–30 minute learning blocks work well. Use color‑coding in your printed PDF.</p>
+            </div>
+            <div>
+              <label>Day 4 — Top 3 Interests</label>
+              <div class="grid three">
+                <input data-bind="w1.d4.i1" type="text" placeholder="Interest #1" />
+                <input data-bind="w1.d4.i2" type="text" placeholder="Interest #2" />
+                <input data-bind="w1.d4.i3" type="text" placeholder="Interest #3" />
+              </div>
+              <textarea data-bind="w1.d4.connections" rows="5" placeholder="How we’ll connect each interest to learning…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 5 — Explore 1 Free Curriculum Site (notes)</label>
+              <textarea data-bind="w1.d5.notes" rows="6" placeholder="Site explored, what we liked, what we’ll try…"></textarea>
+            </div>
+            <div>
+              <label>Day 6 — Family Vision Board</label>
+              <textarea data-bind="w1.d6.reflect" rows="6" placeholder="Themes, images/words we added; how it felt creating together…"></textarea>
+              <div class="drawpad" data-drawpad>
+                <span class="hint">Paste ideas / doodle layout</span>
+                <canvas></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label>Day 7 — Family Meeting Notes</label>
+            <textarea data-bind="w1.d7.notes" rows="5" placeholder="Agenda wins, kids’ ideas, adjustments…"></textarea>
+          </div>
+        </section>
+
+        <section id="week2" class="card">
+          <h2>Week 2 — Routines & Flow</h2>
+          <div class="grid three">
+            <div>
+              <label>Focus Goal 1</label>
+              <input data-bind="w2.goals.g1" type="text" placeholder="e.g., Start with morning circle"/>
+            </div>
+            <div>
+              <label>Focus Goal 2</label>
+              <input data-bind="w2.goals.g2" type="text" placeholder="e.g., Identify 3 core times"/>
+            </div>
+            <div>
+              <label>Focus Goal 3</label>
+              <input data-bind="w2.goals.g3" type="text" placeholder="e.g., Introduce 1 daily habit"/>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 8 — Morning Circle / Affirmation</label>
+              <textarea data-bind="w2.d8.affirm" rows="4" placeholder="Our family affirmation…"></textarea>
+              <div class="checklist">
+                <label class="check"><input data-bind="w2.d8.didGreeting" type="checkbox"/> Greeting</label>
+                <label class="check"><input data-bind="w2.d8.didAffirm" type="checkbox"/> Affirmation</label>
+                <label class="check"><input data-bind="w2.d8.didFeelings" type="checkbox"/> Feelings check‑in</label>
+                <label class="check"><input data-bind="w2.d8.didPreview" type="checkbox"/> Preview the day</label>
+              </div>
+            </div>
+            <div>
+              <label>Day 9 — Identify 3 Core Times</label>
+              <div class="grid three">
+                <input data-bind="w2.d9.readTime" type="text" placeholder="Reading time"/>
+                <input data-bind="w2.d9.mathTime" type="text" placeholder="Math time"/>
+                <input data-bind="w2.d9.playTime" type="text" placeholder="Play/movement"/>
+              </div>
+              <textarea data-bind="w2.d9.notes" rows="4" placeholder="Notes / child preferences…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 10 — 20‑Minute Reading Block (log)</label>
+              <textarea data-bind="w2.d10.log" rows="6" placeholder="Book, format (read‑aloud/partner/independent), favorite part…"></textarea>
+            </div>
+            <div>
+              <label>Day 11 — Hands‑On Math (Cooking & Measuring)</label>
+              <textarea data-bind="w2.d11.log" rows="6" placeholder="Recipe, skills (counting, measuring, fractions), what we noticed…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 12 — Nature Walk Observation</label>
+              <textarea data-bind="w2.d12.obs" rows="6" placeholder="I saw… I heard… I smelled…"></textarea>
+              <div class="drawpad" data-drawpad>
+                <span class="hint">Sketch what you observed</span>
+                <canvas></canvas>
+              </div>
+            </div>
+            <div>
+              <label>Day 13 — Journaling / Drawing for Reflection</label>
+              <textarea data-bind="w2.d13.page" rows="8" placeholder="Prompt + response (words or drawing on the pad)"></textarea>
+              <div class="drawpad" data-drawpad>
+                <span class="hint">Drawing space</span>
+                <canvas></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label>Day 14 — What Times Worked Best? (reflection)</label>
+            <textarea data-bind="w2.d14.reflect" rows="6" placeholder="Patterns we noticed; 1 change for next week…"></textarea>
+          </div>
+        </section>
+
+        <section id="week3" class="card">
+          <h2>Week 3 — Exploration</h2>
+          <p class="hint">Try a simple experiment, read a culturally affirming story, explore community helpers, make recycled art, practice new words, celebrate with movement, and check in.</p>
+
+          <div class="grid two">
+            <div>
+              <label>Day 15 — Science Experiment</label>
+              <textarea data-bind="w3.d15.log" rows="6" placeholder="Experiment, prediction, what happened, what we learned…"></textarea>
+            </div>
+            <div>
+              <label>Day 16 — Diverse Book Story Reflection</label>
+              <textarea data-bind="w3.d16.log" rows="6" placeholder="Title, favorite part, who it reminded us of, an affirmation…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 17 — Community Helper</label>
+              <textarea data-bind="w3.d17.log" rows="6" placeholder="Helper explored, what they do, why it matters, how we can help too…"></textarea>
+            </div>
+            <div>
+              <label>Day 18 — Recycled Art</label>
+              <textarea data-bind="w3.d18.log" rows="6" placeholder="Project, materials, favorite part, cultural connection…"></textarea>
+              <div class="drawpad" data-drawpad>
+                <span class="hint">Art sketch / photo notes</span>
+                <canvas></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 19 — 3 New Spanish/Emotion Words</label>
+              <textarea data-bind="w3.d19.words" rows="6" placeholder="Words + sample sentences…"></textarea>
+            </div>
+            <div>
+              <label>Day 20 — Family Dance Party (Movement/PE)</label>
+              <textarea data-bind="w3.d20.log" rows="6" placeholder="Songs that moved us, how we felt, favorite moves…"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label>Day 21 — Family Check‑In</label>
+            <textarea data-bind="w3.d21.notes" rows="6" placeholder="Favorite activity, challenge, one goal for next week, what to celebrate…"></textarea>
+          </div>
+        </section>
+
+        <!-- Week 4 scaffold (you can continue filling to all Day 30 as needed) -->
+        <section id="week4" class="card">
+          <h2>Week 4 — Independence & Confidence</h2>
+          <div class="grid three">
+            <div>
+              <label>Focus Goal 1</label>
+              <input data-bind="w4.goals.g1" type="text" placeholder="e.g., 1 independent task/day"/>
+            </div>
+            <div>
+              <label>Focus Goal 2</label>
+              <input data-bind="w4.goals.g2" type="text" placeholder="e.g., child chooses a learning activity"/>
+            </div>
+            <div>
+              <label>Focus Goal 3</label>
+              <input data-bind="w4.goals.g3" type="text" placeholder="e.g., practice 1 self‑reg tool"/>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 22 — Choose 1 Independent Task</label>
+              <textarea data-bind="w4.d22.log" rows="6" placeholder="Task chosen, how it went, how we felt…"></textarea>
+            </div>
+            <div>
+              <label>Day 23 — Child Chooses 1 Learning Activity</label>
+              <textarea data-bind="w4.d23.log" rows="6" placeholder="Choice menu, child’s pick, engagement notes…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 24 — Practice 1 Self‑Regulation Tool</label>
+              <textarea data-bind="w4.d24.log" rows="6" placeholder="Tool tried (breathing, movement, fidget, calm corner…), before/after feelings…"></textarea>
+            </div>
+            <div>
+              <label>Day 25 — Parent Reflection Journaling</label>
+              <textarea data-bind="w4.d25.journal" rows="8" placeholder="Easiest/hardest, what I learned about my child and myself…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 26 — Create a Portfolio (save best work)</label>
+              <textarea data-bind="w4.d26.notes" rows="6" placeholder="Artifacts to include; where we’ll store them…"></textarea>
+            </div>
+            <div>
+              <label>Day 27 — Choose 2 Things to Keep</label>
+              <textarea data-bind="w4.d27.keep" rows="6" placeholder="Two routines/practices to keep…"></textarea>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label>Day 28 — Choose 1 Thing to Stop (too stressful)</label>
+              <textarea data-bind="w4.d28.stop" rows="6" placeholder="One thing we’re releasing next month…"></textarea>
+            </div>
+            <div>
+              <label>Day 29 — Plan Your Next 30 Days (pick 1 focus)</label>
+              <textarea data-bind="w4.d29.plan" rows="6" placeholder="Theme/focus, simple milestones…"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label>Day 30 — Celebrate with Family Fun Night!</label>
+            <textarea data-bind="w4.d30.celebrate" rows="5" placeholder="How we’ll celebrate; what we’re proud of…"></textarea>
+          </div>
+        </section>
+
+        <footer class="card" style="text-align:center">
+          <p style="margin:.25rem 0">Made for families of Black & Brown neurodivergent learners · NeuroCatalyst Academy</p>
+          <p class="hint" style="margin:.25rem 0">To embed: copy this full HTML into a Squarespace <b>Code</b> block. Replace the logo/photo URLs at the top.
+          Buttons: <b>Save Progress</b> stores work in the visitor’s browser; <b>Download .json</b> lets them save a backup; <b>Print PDF</b> uses the browser’s print‑to‑PDF.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ----- Content Map for navigation -----
+    const navData = [
+      { id: 'title', label: 'Title Page' },
+      { id: 'week1', label: 'Week 1 — Foundation' },
+      { id: 'week2', label: 'Week 2 — Routines & Flow' },
+      { id: 'week3', label: 'Week 3 — Exploration' },
+      { id: 'week4', label: 'Week 4 — Independence & Confidence' },
+    ];
+
+    // Render navigation with collapsible groups (Weeks)
+    const navEl = document.getElementById('nav');
+    navData.forEach(item => {
+      const sec = document.createElement('div');
+      sec.className = 'nav-section';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = `<span>${item.label}</span><span>›</span>`;
+      const list = document.createElement('ul');
+      list.className = 'nav-list';
+      const a = document.createElement('a');
+      a.href = `#${item.id}`; a.textContent = 'Open';
+      const li = document.createElement('li'); li.appendChild(a); list.appendChild(li);
+      btn.addEventListener('click', () => list.style.display = list.style.display === 'block' ? 'none' : 'block');
+      sec.append(btn, list); navEl.appendChild(sec);
+    });
+
+    // ----- Data binding helpers -----
+    const STORAGE_KEY = 'nca-workbook-v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function bindAll(){
+      document.querySelectorAll('[data-bind]').forEach(ctrl => {
+        const path = ctrl.getAttribute('data-bind');
+        // Init from state
+        const val = get(path);
+        if(ctrl.type === 'checkbox') ctrl.checked = !!val;
+        else if(ctrl.tagName === 'TEXTAREA' || ctrl.tagName === 'INPUT') ctrl.value = val || '';
+        // Save on change
+        ctrl.addEventListener('input', () => {
+          set(path, ctrl.type === 'checkbox' ? ctrl.checked : ctrl.value);
+          autosave();
+        });
+      });
+    }
+
+    function get(path){
+      return path.split('.').reduce((o,k)=> (o && k in o) ? o[k] : undefined, state);
+    }
+    function set(path, value){
+      const keys = path.split('.');
+      let cur = state; keys.forEach((k,i)=>{
+        if(i === keys.length-1){ cur[k] = value; }
+        else { cur[k] = cur[k] || {}; cur = cur[k]; }
+      });
+    }
+
+    let saveTimer;
+    function autosave(){
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(()=>{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }, 400);
+    }
+    function saveProgress(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      alert('Progress saved to this browser.');
+    }
+    function loadProgress(){
+      state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      bindAll(); restoreDrawpads();
+      alert('Progress loaded from this browser.');
+    }
+    function resetWorkbook(){
+      if(!confirm('Reset all entries and drawings? This cannot be undone.')) return;
+      localStorage.removeItem(STORAGE_KEY); state = {}; bindAll(); clearDrawpads();
+    }
+
+    function exportJSON(){
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'nca-workbook.json'; a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    function importJSON(evt){
+      const file = evt.target.files?.[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { try{ state = JSON.parse(reader.result); bindAll(); restoreDrawpads(); alert('Imported!'); } catch(e){ alert('Invalid JSON file.'); } };
+      reader.readAsText(file);
+    }
+
+    // ----- Simple drawing pads (no external libs) -----
+    function initDrawpads(){
+      document.querySelectorAll('[data-drawpad]').forEach((wrap, idx) => {
+        const canvas = wrap.querySelector('canvas');
+        const ctx = canvas.getContext('2d');
+        const ratio = window.devicePixelRatio || 1;
+        function resize(){
+          const r = wrap.getBoundingClientRect();
+          canvas.width = Math.max(300, r.width) * ratio;
+          canvas.height = Math.max(200, r.height) * ratio;
+          ctx.scale(ratio, ratio);
+          ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#0d3b66';
+          // restore image if saved
+          const img = get(`draw.${idx}`);
+          if(img){ const image = new Image(); image.onload = ()=> ctx.drawImage(image, 0, 0, canvas.width/ratio, canvas.height/ratio); image.src = img; }
+        }
+        resize();
+        let drawing = false, lastX=0, lastY=0;
+        const pos = e => ({ x: (e.offsetX ?? (e.touches?.[0].clientX - canvas.getBoundingClientRect().left)) , y: (e.offsetY ?? (e.touches?.[0].clientY - canvas.getBoundingClientRect().top)) });
+        canvas.addEventListener('pointerdown', e=>{ drawing=true; const p=pos(e); lastX=p.x; lastY=p.y; });
+        canvas.addEventListener('pointermove', e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; });
+        ['pointerup','pointerleave','pointercancel'].forEach(ev=> canvas.addEventListener(ev, ()=>{ if(!drawing) return; drawing=false; // save image
+          setTimeout(()=>{ set(`draw.${idx}`, canvas.toDataURL('image/png')); autosave(); }, 50);
+        }));
+        window.addEventListener('resize', resize);
+        // controls
+        const bar = document.createElement('div');
+        bar.style.position='absolute'; bar.style.right='10px'; bar.style.bottom='10px'; bar.style.display='flex'; bar.style.gap='.4rem';
+        const clearBtn = document.createElement('button'); clearBtn.className='btn'; clearBtn.textContent='Clear'; clearBtn.style.padding='.3rem .55rem';
+        clearBtn.addEventListener('click', ()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); set(`draw.${idx}`, null); autosave(); });
+        bar.appendChild(clearBtn); wrap.appendChild(bar);
+      });
+    }
+
+    function restoreDrawpads(){
+      document.querySelectorAll('[data-drawpad]').forEach((wrap, idx) => {
+        const canvas = wrap.querySelector('canvas');
+        const ctx = canvas.getContext('2d');
+        const ratio = window.devicePixelRatio || 1;
+        const r = wrap.getBoundingClientRect();
+        canvas.width = Math.max(300, r.width) * ratio;
+        canvas.height = Math.max(200, r.height) * ratio;
+        ctx.scale(ratio, ratio); ctx.lineWidth = 2; ctx.lineCap='round'; ctx.strokeStyle='#0d3b66';
+        const img = get(`draw.${idx}`);
+        if(img){ const image = new Image(); image.onload = ()=> ctx.drawImage(image, 0, 0, canvas.width/ratio, canvas.height/ratio); image.src = img; }
+      });
+    }
+    function clearDrawpads(){
+      document.querySelectorAll('[data-drawpad] canvas').forEach(c=>{ const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); });
+    }
+
+    // Init
+    bindAll();
+    initDrawpads();
+  </script>
+</body>
+</html>
